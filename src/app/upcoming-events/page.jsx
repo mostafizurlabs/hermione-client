@@ -212,12 +212,6 @@ export default function UpcomingEventsPage() {
           </div>
         </div>
 
-        {/* Events Count */}
-        {!filterLoading && (
-          <p className="mb-5 text-sm text-muted-foreground">
-            Showing {filteredEvents.length} upcoming events
-          </p>
-        )}
 
         {/* Loading / Empty State / Events */}
         {filterLoading ? (
