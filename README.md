@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hermione | Social Development Events Platform
 
-## Getting Started
+## Project Name
 
-First, run the development server:
+Hermione
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Description
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Hermione is a community-driven social development events platform where users can create, join and manage different social service events in their local areas. Users can explore upcoming events, participate in community activities and contribute to making a positive difference in society.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Built With
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Next.js
+- React
+- TypeScript / JavaScript
+- Tailwind CSS
+- Shadcn UI
+- Better Auth
+- MongoDB
+- Express.js
+- JWT
+- JOSE
 
-## Learn More
+## Key Features
 
-To learn more about Next.js, take a look at the following resources:
+1. **User Authentication:** Users can register and log in using email and password. Google login is also available.
+2. **Explore Upcoming Events:** Users can see upcoming social development events with event images, titles, locations, categories and dates.
+3. **Create Events:** Logged-in users can create new social service events with event details and future dates.
+4. **View Event Details:** Users can view complete information about any event.
+5. **Join Events:** Logged-in users can join events and their information is saved in the database.
+6. **Joined Events:** Users can see all the events they have joined, sorted by event date.
+7. **Manage Events:** Users can view, update and delete their own created events.
+8. **Protected Routes:** Private pages are accessible only to logged-in users.
+9. **JWT Authentication:** JWT verification is used to secure protected backend APIs.
+10. **Responsive Design:** The website works on desktop, tablet and mobile devices.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Live Website
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+View Live Website: [https://hermione-social.vercel.app/]
 
-## Deploy on Vercel
+## GitHub Repositories
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Client Repository: [https://github.com/mostafizurlabs/hermione-client]
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Server Repository: [https://github.com/mostafizurlabs/hermione-server]
