@@ -12,7 +12,6 @@ export default function EventCard({ event }) {
 
   return (
     <div className="flex h-full flex-col overflow-hidden rounded-xl border bg-card text-card-foreground shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-
       {/* Event Image */}
       <div className="relative h-48 w-full">
         <img
@@ -28,7 +27,6 @@ export default function EventCard({ event }) {
 
       {/* Event Information */}
       <div className="flex flex-1 flex-col p-5">
-
         {/* Event Title */}
         <h3 className="line-clamp-2 text-lg font-semibold">
           {event.title}
@@ -41,7 +39,7 @@ export default function EventCard({ event }) {
           </p>
         )}
 
-        {/* Mobile Join Event Button */}
+        {/* Mobile View Event Button */}
         <Link
           href={`/events/${event._id}`}
           className={
@@ -49,7 +47,7 @@ export default function EventCard({ event }) {
             " mt-4 w-full rounded-full bg-emerald-600 text-white hover:bg-emerald-700 md:hidden"
           }
         >
-          Join Event
+          View Event
         </Link>
 
         {/* Event Details */}
@@ -75,7 +73,6 @@ export default function EventCard({ event }) {
         >
           View Event
         </Link>
-
       </div>
     </div>
   );
