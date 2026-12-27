@@ -36,10 +36,10 @@ Hermione is a community-driven social development events platform where users ca
 
 ## Live Website
 
-View Live Website: [https://hermione-social.vercel.app/]
+View Live Website: https://hermione-social.vercel.app
 
 ## GitHub Repositories
 
-Client Repository: [https://github.com/mostafizurlabs/hermione-client]
+Client Repository: https://github.com/mostafizurlabs/hermione-client
 
-Server Repository: [https://github.com/mostafizurlabs/hermione-server]
+Server Repository: https://github.com/mostafizurlabs/hermione-server
