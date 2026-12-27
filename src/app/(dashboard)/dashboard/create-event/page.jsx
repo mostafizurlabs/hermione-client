@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -43,6 +44,17 @@ const getTodayDate = () => {
   ].join("-");
 };
 
+const getTomorrowDate = () => {
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+
+  return [
+    tomorrow.getFullYear(),
+    String(tomorrow.getMonth() + 1).padStart(2, "0"),
+    String(tomorrow.getDate()).padStart(2, "0"),
+  ].join("-");
+};
+
 const inputClass =
   "w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 pl-9 text-xs text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:bg-white focus:ring-2 focus:ring-teal-500/10 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500 dark:focus:bg-slate-900";
 
@@ -53,10 +65,10 @@ export default function CreateEventPage() {
   const router = useRouter();
   const { data: session } = authClient.useSession();
 
-  const [todayDate, setTodayDate] = useState("");
+  const [tomorrowDate, setTomorrowDate] = useState("");
 
   useEffect(() => {
-    setTodayDate(getTodayDate());
+    setTomorrowDate(getTomorrowDate());
   }, []);
 
   const [form, setForm] = useState({
@@ -82,6 +94,7 @@ export default function CreateEventPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    // Required field validation
     if (
       !form.title.trim() ||
       !form.description.trim() ||
@@ -94,6 +107,19 @@ export default function CreateEventPage() {
       return;
     }
 
+    // Title validation
+    if (form.title.trim().length < 5) {
+      toast.error("Title must be at least 5 characters.");
+      return;
+    }
+
+    // Description validation
+    if (form.description.trim().length < 20) {
+      toast.error("Description must be at least 20 characters.");
+      return;
+    }
+
+    // Future date validation
     if (form.eventDate <= getTodayDate()) {
       toast.error("Event date must be a future date.");
       return;
@@ -102,12 +128,14 @@ export default function CreateEventPage() {
     try {
       setLoading(true);
 
+      // Get Better Auth JWT token
       const { data, error } = await authClient.token();
 
       if (error || !data?.token) {
         throw new Error("Please login to publish an event.");
       }
 
+      // Create event request
       const response = await fetch(`${API_URL}/events`, {
         method: "POST",
         headers: {
@@ -123,8 +151,10 @@ export default function CreateEventPage() {
         throw new Error(result.message || "Failed to create event.");
       }
 
+      // Success feedback
       toast.success("Event published successfully!");
 
+      // Reset form
       setForm({
         title: "",
         description: "",
@@ -134,6 +164,7 @@ export default function CreateEventPage() {
         eventDate: "",
       });
 
+      // Redirect to upcoming events
       router.push("/upcoming-events");
       router.refresh();
     } catch (error) {
@@ -243,7 +274,7 @@ export default function CreateEventPage() {
                     name="eventDate"
                     value={form.eventDate}
                     onChange={handleChange}
-                    min={todayDate}
+                    min={tomorrowDate}
                     className={inputClass}
                     required
                   />
