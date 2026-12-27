@@ -1,6 +1,7 @@
+
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -26,12 +27,42 @@ export default function Navbar() {
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [imageError, setImageError] = useState(false);
 
+  const profileMenuRef = useRef(null);
+
   const { data: session, isPending } = authClient.useSession();
   const user = session?.user;
 
   useEffect(() => {
     setImageError(false);
   }, [user?.image]);
+
+  // Close profile dropdown on outside click or Escape key
+  useEffect(() => {
+    if (!isDropdownOpen) return;
+
+    const handleOutsideClick = (event) => {
+      if (
+        profileMenuRef.current &&
+        !profileMenuRef.current.contains(event.target)
+      ) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [isDropdownOpen]);
 
   const dashboardLinks = [
     {
@@ -97,7 +128,6 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white/95 backdrop-blur-md dark:border-gray-800 dark:bg-[#131312]">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-
         {/* Logo */}
         <Link
           href="/"
@@ -140,12 +170,14 @@ export default function Navbar() {
           ) : user ? (
             <>
               {/* Profile Dropdown */}
-              <div className="relative">
+              <div className="relative" ref={profileMenuRef}>
                 <button
                   type="button"
                   onClick={() => setIsDropdownOpen((prev) => !prev)}
-className="flex items-center gap-2 rounded-full p-0.5 transition hover:opacity-80"                  aria-label="Open profile menu"
+                  className="flex items-center gap-2 rounded-full p-0.5 transition hover:opacity-80"
+                  aria-label="Open profile menu"
                   aria-expanded={isDropdownOpen}
+                  aria-haspopup="true"
                   title={user.name || "My Profile"}
                 >
                   <ProfileImage />
@@ -243,7 +275,6 @@ className="flex items-center gap-2 rounded-full p-0.5 transition hover:opacity-8
       {isMenuOpen && (
         <div className="border-t border-gray-200 bg-white px-4 py-4 dark:border-gray-800 dark:bg-[#131312] md:hidden">
           <div className="flex flex-col gap-3">
-
             {/* Mobile Theme Toggle */}
             <div className="flex items-center justify-between rounded-lg px-3 py-2">
               <span className="text-sm font-semibold text-gray-700 dark:text-gray-200">
