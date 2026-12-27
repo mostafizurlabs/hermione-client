@@ -43,3 +43,46 @@ View Live Website: https://hermione-social.vercel.app
 Client Repository: https://github.com/mostafizurlabs/hermione-client
 
 Server Repository: https://github.com/mostafizurlabs/hermione-server
+
+## Installation & Setup
+
+### Prerequisites
+
+- Node.js
+- npm
+- MongoDB database
+- Google OAuth credentials (for Google login)
+
+### 1. Clone the Repository
+
+git clone https://github.com/mostafizurlabs/hermione-client.git
+
+### 2. Install Dependencies
+
+npm install
+
+### 3. Configure Environment Variables
+
+Create a `.env.local` file in the project root and configure these variables:
+
+- NEXT_PUBLIC_SERVER_URL
+- NEXT_PUBLIC_API_URL
+- BETTER_AUTH_URL
+- NEXT_PUBLIC_BETTER_AUTH_URL
+- MONGODB_URI
+- GOOGLE_CLIENT_ID
+- GOOGLE_CLIENT_SECRET
+
+Never commit real credentials or secrets to GitHub.
+
+### 4. Run the Development Server
+
+npm run dev
+
+Open http://localhost:3000 in your browser.
+
+### 5. Build for Production
+
+npm run build
+
+npm start
