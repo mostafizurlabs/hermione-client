@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -9,14 +10,15 @@ import {
   InputGroupInput,
 } from "@/components/ui/input-group";
 
-const PasswordInput = (
-  props: Omit<React.ComponentProps<"input">, "type">,
-) => {
+const PasswordInput = (props) => {
   const [visible, setVisible] = useState(false);
 
   return (
     <InputGroup>
-      <InputGroupInput type={visible ? "text" : "password"} {...props} />
+      <InputGroupInput
+        type={visible ? "text" : "password"}
+        {...props}
+      />
       <InputGroupAddon align="inline-end">
         <InputGroupButton
           size="icon-xs"
