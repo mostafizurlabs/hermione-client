@@ -86,3 +86,22 @@ Open http://localhost:3000 in your browser.
 npm run build
 
 npm start
+
+## Application Routes
+
+### Public Routes
+
+- `/` - Home page with featured events and platform information.
+- `/upcoming-events` - Browse and search upcoming social development events.
+- `/events/[id]` - View individual event details.
+- `/login` - User login page.
+- `/register` - New user registration page.
+
+### Protected Routes
+
+The following routes require user authentication:
+
+- `/dashboard/create-event` - Create a new social development event.
+- `/dashboard/manage-events` - Manage, update and delete your own events.
+- `/dashboard/joined-events` - View events you have joined.
+
